@@ -1,0 +1,18 @@
+﻿import pytest
+from pages.login_page import LoginPage
+from pages.inventory_page import InventoryPage
+from pages.cart_page import CartPage
+
+@pytest.fixture
+def login_page(page):
+    lp = LoginPage(page)
+    lp.navigate()
+    return lp
+
+@pytest.fixture
+def inventory_page(page):
+    return InventoryPage(page)
+
+@pytest.fixture
+def cart_page(page):
+    return CartPage(page)

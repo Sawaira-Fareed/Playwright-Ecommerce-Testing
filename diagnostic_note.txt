@@ -1,0 +1,10 @@
+﻿Test Failure & Trace Viewer Diagnosis Note
+==========================================
+- Failed Test: tests/test_cart.py::test_add_product_to_cart (TC-03)
+- Intentional Defect: Set the expected cart badge count assertion to "2" instead of "1" after adding a single product (Sauce Labs Backpack).
+- Diagnosis via Trace Viewer:
+  1. Executed pytest with `--tracing retain-on-failure` to capture `failed_test_trace.zip`.
+  2. Inspected the archive using `playwright show-trace failed_test_trace.zip`.
+  3. Reviewed the failed `expect(locator).to_have_text("2")` step in the Call log and DOM Snapshot.
+  4. Confirmed that the UI action succeeded—the `<span data-test="shopping-cart-badge">` element rendered with actual text `"1"`, confirming the failure was caused by an incorrect test assertion rather than an application defect.
+- Resolution: Restored the assertion to `expect(inventory_page.cart_badge).to_have_text("1")` and re-ran the full suite, confirming all 6 tests pass.
